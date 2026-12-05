@@ -1,0 +1,9 @@
+{
+  "zone": "mxtweb.cc.cd",
+  "hostname": "pan.mxtweb.cc.cd",
+  "domain_spec": "pan:mxtweb.cc.cd?proxied=false",
+  "interface_name": "\u4ee5\u592a\u7f51",
+  "interval_seconds": 60,
+  "ttl": 300,
+  "binary_sha256": "524da931885e678bb4edd99587045b69c2d8f180b031eabbeead0e0135b36672"
+}

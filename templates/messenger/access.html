@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}{{ gate_title }} · MXT{% endblock %}{% block body %}
+<div class="app-shell access-page">{% include 'messenger/sidebar.html' %}<main class="workspace">
+<header class="topbar"><div class="title-group"><button id="menu-toggle" class="icon-button mobile-only" aria-label="打开工作空间">☰</button><h1>安全验证</h1></div><button id="theme-toggle" class="icon-button" aria-label="切换明暗模式">◐</button></header>
+<section class="gate-stage"><div class="gate-panel"><div class="security-symbol">{% include 'messenger/icon.html' with name='lock' %}</div><h1>{{ gate_title }}</h1><p class="muted">输入安全码后，仅解锁对应空间。</p>
+<form method="post" class="gate-form">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><label for="gate-code">安全码</label><input id="gate-code" name="code" type="password" inputmode="numeric" maxlength="128" autocomplete="off" required autofocus>{% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}<button class="primary" type="submit">验证并继续</button></form><a class="back-to-drive" href="{% url 'drive' %}">返回云盘</a></div></section>
+</main></div>{% endblock %}

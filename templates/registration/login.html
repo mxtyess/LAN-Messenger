@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block body %}
+<main class="login-page"><section class="login-card">
+<div class="brand-mark">↗</div><h1>管理员登录</h1>
+<p class="muted">管理云盘，或进入私人文件传输助手。</p>
+<form method="post" class="login-form">{% csrf_token %}
+{% if form.errors %}<p class="error" role="alert">用户名或密码不正确，请重试。</p>{% endif %}
+<label for="id_username">用户名</label><input id="id_username" name="username" autocomplete="username" required autofocus maxlength="150">
+<label for="id_password">密码</label><input id="id_password" name="password" type="password" autocomplete="current-password" required>
+<input type="hidden" name="next" value="{{ next }}"><button class="primary" type="submit">登录</button>
+</form><p class="login-foot">MXT NB! <span><a href="/drive/">返回公开云盘</a></span></p></section>
+<div class="login-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="relay-tile">↗</div><p>随手发送，<br>随处继续。</p><small>私人传输通道</small></div></main>
+{% endblock %}

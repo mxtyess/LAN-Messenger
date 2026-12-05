@@ -1,0 +1,1 @@
+{% for item in days %}<button class="archive-item" data-date="{{ item.day|date:'Y-m-d' }}"><span>◷</span><span>{{ item.day|date:'m月d日' }}<small>{{ item.day|date:'Y年' }}</small></span><span class="archive-count">{{ item.total }}</span></button>{% empty %}<p class="archive-empty">第一条消息将开启日期归档</p>{% endfor %}

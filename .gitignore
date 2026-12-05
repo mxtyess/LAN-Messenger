@@ -1,0 +1,17 @@
+.venv/
+.python/
+.uv-cache/
+.vendor-source/
+.wheels*/
+__pycache__/
+*.pyc
+static-collected/
+.env
+*.sqlite3*
+*.log
+
+.env.*
+!.env.example
+node_modules/
+/.hallmark/
+/tools/ddns-go/ddns-go_*.zip

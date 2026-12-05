@@ -1,0 +1,30 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('messages/', views.feed, name='feed'),
+    path('archives/', views.archives, name='archives'),
+    path('messages/send/', views.send, name='send'),
+    path('messages/<int:pk>/delete/', views.delete, name='delete'),
+    path('files/<int:message_id>/<int:pk>/download/', views.download, name='download'),
+    path('files/<int:message_id>/<int:pk>/preview/', views.preview, name='preview'),
+    path('files/<int:message_id>/<int:pk>/forward/', views.forward_to_drive, name='forward'),
+    path('drive/', views.drive, name='drive'),
+    path('drive/files/', views.drive_feed, name='drive_feed'),
+    path('drive/upload/', views.drive_upload, name='drive_upload'),
+    path('drive/files/<int:pk>/rename/', views.drive_rename, name='drive_rename'),
+    path('drive/files/<int:pk>/download/', views.drive_download, name='drive_download'),
+    path('drive/files/<int:pk>/preview/', views.drive_preview, name='drive_preview'),
+    path('drive/files/<int:pk>/unpublish/', views.unpublish, name='unpublish'),
+    path('access/<slug:scope>/', views.access_gate, name='access_gate'),
+    path('access/<slug:scope>/lock/', views.lock_access, name='lock_access'),
+    path('rooms/<int:room_id>/', views.room, name='room'),
+    path('rooms/<int:room_id>/messages/', views.feed, name='room_feed'),
+    path('rooms/<int:room_id>/archives/', views.archives, name='room_archives'),
+    path('rooms/<int:room_id>/messages/send/', views.send, name='room_send'),
+    path('rooms/<int:room_id>/messages/<int:pk>/delete/', views.delete, name='room_delete'),
+    path('rooms/<int:room_id>/files/<int:message_id>/<int:pk>/download/', views.download, name='room_download'),
+    path('rooms/<int:room_id>/files/<int:message_id>/<int:pk>/preview/', views.preview, name='room_preview'),
+    path('rooms/<int:room_id>/files/<int:message_id>/<int:pk>/forward/', views.forward_to_drive, name='room_forward'),
+]

@@ -1,0 +1,13 @@
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="/"><span class="brand-mark">↗</span><span>MXT<span class="brand-light"> NB!</span><small>你的私人中转站</small></span></a>
+<p class="nav-label">工作空间</p>
+{% if user.is_superuser %}<a class="nav-link {% if active_section == 'chat' %}active{% endif %}" href="{% url 'index' %}"><span>▣</span> 文件传输助手 {% if active_section == 'chat' %}<span class="nav-dot"></span>{% endif %}</a>
+{% else %}<div class="nav-link nav-locked" title="仅管理员可使用"><span>▣</span> 文件传输助手 <small>管理员专属</small></div>{% endif %}
+<a class="nav-link {% if active_section == 'drive' %}active{% endif %}" href="{% url 'drive' %}">{% include 'messenger/icon.html' with name='cloud' %} 云盘</a>
+<nav class="room-navigation" aria-label="房间"><p class="nav-label">共享房间</p>{% for item in room_navigation %}<a class="nav-link {% if room_id == item.id %}active{% endif %}" href="{% if item.unlocked %}{{ item.url }}{% else %}{% url 'access_gate' item.scope %}?next={{ item.url|urlencode }}{% endif %}" {% if not item.unlocked %}data-gate="{% url 'access_gate' item.scope %}" data-next="{{ item.url }}" data-gate-title="进入{{ item.label }}"{% endif %}>{% include 'messenger/icon.html' with name='room' %}<span>{{ item.label }}</span>{% if not item.unlocked %}<span class="nav-lock">{% include 'messenger/icon.html' with name='lock' %}</span>{% endif %}</a>{% endfor %}</nav>
+{% if active_section == 'chat' or active_section == 'room' %}<div class="archive-heading"><p class="nav-label">日期归档</p></div>
+<div id="archives" hx-get="{{ archives_url }}" hx-trigger="load, archives-refresh from:body" hx-swap="innerHTML"></div>
+{% else %}<div class="drive-sidebar-note"><span>◈</span><strong>{% if user.is_superuser %}选择分享，轻松分发{% else %}你的文件下载空间{% endif %}</strong><p>{% if user.is_superuser %}在文件传输助手中，将需要分享的附件转发到云盘。{% else %}在这里查看和下载管理员分享的文件。{% endif %}</p></div>{% endif %}
+<div class="sidebar-bottom"><div class="privacy-note"><span>◈</span><div><strong>{% if user.is_superuser %}管理员空间{% else %}只读访问{% endif %}</strong><small>{% if user.is_superuser %}管理传输助手与云盘文件{% else %}仅查看和下载云盘文件{% endif %}</small></div></div>
+{% if user.is_authenticated %}<div class="profile"><span class="avatar">{{ user.username|first|upper }}</span><div><strong>{{ user.username }}</strong><small>{% if user.is_superuser %}管理员{% else %}访客账号{% endif %}</small></div><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="icon-button" title="退出登录" aria-label="退出登录">↪</button></form></div>{% else %}<a class="profile admin-login" href="{% url 'login' %}?next=/drive/"><span class="avatar">{% include 'messenger/icon.html' with name='user' %}</span><div><strong>管理员登录</strong><small>管理云盘与私人传输通道</small></div></a>{% endif %}</div>
+</aside>

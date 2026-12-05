@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block body %}
+<div class="app-shell" data-max-upload="{{ max_upload_size }}">
+{% if is_room %}{% include 'messenger/sidebar.html' with active_section='room' %}{% else %}{% include 'messenger/sidebar.html' with active_section='chat' %}{% endif %}
+<main class="workspace">
+<header class="topbar"><div class="title-group"><button id="menu-toggle" class="icon-button mobile-only" aria-label="打开工作空间">☰</button><span class="inbox-symbol">{% if is_room %}{% include 'messenger/icon.html' with name='room' %}{% else %}↗{% endif %}</span><div><h1>{{ workspace_title }}</h1> <span class="pill">{% if is_room %}独立房间{% else %}管理员专属{% endif %}</span><p><span id="connection-status">每 3 秒同步</span></p></div></div><div class="topbar-actions">{% if is_room and not can_manage %}<form method="post" action="{% url 'lock_access' request.workspace %}">{% csrf_token %}<button class="subtle-button" type="submit">退出房间</button></form>{% endif %}<button id="theme-toggle" class="icon-button" title="切换明暗模式" aria-label="切换明暗模式">◐</button></div></header>
+<section class="toolbar"><form id="filters" hx-get="{{ feed_base }}" hx-target="#feed" hx-swap="outerHTML"><label class="search-box"><span>⌕</span><input type="search" name="q" placeholder="搜索文字、文件名…" value="{{ query }}" aria-label="搜索文字或文件名"></label><input type="date" name="date" value="{{ selected_date }}" aria-label="按日期筛选"><button type="submit" class="subtle-button">搜索</button><button id="clear-filters" type="button" class="text-button">重置</button></form><span class="toolbar-hint">{% if is_room %}仅本房间成员可见{% else %}私人传输通道{% endif %}</span></section>
+<section class="conversation" id="conversation" aria-label="聊天记录">{% include 'messenger/feed.html' %}</section>
+<div id="drop-overlay" hidden><div>↓<h2>放开文件，即刻接力</h2><p>支持多文件 · 单文件最大 {{ max_upload_mb }} MB</p></div></div>
+<footer class="composer-wrap"><div class="queue" id="file-queue"></div><div class="upload-status" id="upload-status" hidden><span id="upload-label"></span><progress id="upload-progress" value="0" max="100"></progress><button id="cancel-upload" class="text-button" type="button">取消</button></div>
+<form id="composer" action="{{ send_url }}" method="post" enctype="multipart/form-data">{% csrf_token %}
+<textarea id="message-text" name="text" placeholder="发送文字，或粘贴一张截图…" aria-label="消息内容" maxlength="100000" rows="2"></textarea>
+<div class="composer-actions"><div class="attachment-actions"><button type="button" id="attach-button" class="icon-button" title="选择文件" aria-label="选择文件">＋</button><button type="button" id="photo-button" class="icon-button" title="从相册选择" aria-label="从相册选择">▧</button><button type="button" id="camera-button" class="icon-button" title="拍照上传" aria-label="拍照上传">◎</button><span class="input-hint">拖入文件或粘贴截图</span></div><div class="send-actions"><span class="key-hint">Enter 发送 · Shift + Enter 换行</span><button type="submit" class="primary send-button" id="send-button">发送 <span>↑</span></button></div></div>
+<input type="file" id="file-input" multiple hidden><input type="file" id="photo-input" accept="image/*,video/*" multiple hidden><input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+</form><p class="composer-foot">MXT NB! <span>让灵感和文件，跟上你的脚步</span><span>{{ max_upload_mb }} MB / 文件</span></p></footer>
+</main></div>
+<dialog id="preview-dialog"><button id="close-preview" class="icon-button" aria-label="关闭图片预览">×</button><img id="preview-image" src="/static/icon.svg" alt="图片预览"><a id="preview-download" class="primary">下载原图 ↓</a></dialog>
+{% endblock %}
